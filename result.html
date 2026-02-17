@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Placement Result</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(-45deg, #1d2b64, #00c6ff, #0072ff, #f8cdda);
+    background-size:400% 400%;
+    animation: gradientMove 12s ease infinite;
+    padding:20px;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    width:700px;
+    padding:35px;
+    background:rgba(0,0,0,0.65);
+    border-radius:20px;
+    color:white;
+    backdrop-filter:blur(10px);
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.section{
+    margin-bottom:20px;
+    padding:15px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.1);
+}
+
+.section h3{
+    margin-bottom:10px;
+}
+
+.success{
+    color:#00ffae;
+}
+
+.warning{
+    color:#ffcc00;
+}
+
+.danger{
+    color:#ff6b6b;
+}
+
+ul{
+    margin-left:20px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    margin-top:15px;
+    transition:0.4s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 10px 20px rgba(0,0,0,0.4);
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Placement Prediction Result 🎯</h2>
+
+<!-- Placement Probability -->
+<div class="section">
+    <h3>Placement Probability</h3>
+    <p class="success"><strong>High Chance (85%)</strong></p>
+</div>
+
+<!-- Eligible Companies -->
+<div class="section">
+    <h3>Eligible Companies ✅</h3>
+    <ul>
+        <li>TCS</li>
+        <li>Wipro</li>
+        <li>Capgemini</li>
+    </ul>
+</div>
+
+<!-- Not Eligible Companies -->
+<div class="section">
+    <h3>Not Eligible Companies ❌</h3>
+    <ul>
+        <li>Infosys – Requires minimum CGPA 7.0</li>
+        <li>Accenture – Requires zero backlogs</li>
+    </ul>
+</div>
+
+<!-- Suggestions -->
+<div class="section">
+    <h3>Improvement Suggestions 📈</h3>
+    <ul>
+        <li>Improve CGPA above 7.0 to unlock more companies.</li>
+        <li>Enhance communication skills.</li>
+        <li>Add one more technical certification.</li>
+    </ul>
+</div>
+
+<button onclick="goBack()">Go Back</button>
+
+</div>
+
+<script>
+
+// Get stored data
+let name = localStorage.getItem("name");
+let cgpa = parseFloat(localStorage.getItem("cgpa"));
+let backlogs = parseInt(localStorage.getItem("backlogs"));
+let communication = parseInt(localStorage.getItem("communication"));
+let skills = JSON.parse(localStorage.getItem("skills"));
+
+// Show welcome name
+document.getElementById("welcome").innerText = "Hello " + name;
+
+// Company Eligibility Logic
+let companies = [];
+
+if(cgpa >= 6 && backlogs == 0){
+    companies.push("TCS");
+}
+
+if(cgpa >= 6.5 && backlogs == 0 && 
+   (skills.includes("Java") || skills.includes("Python"))){
+    companies.push("Infosys");
+}
+
+if(cgpa >= 7 && backlogs == 0 && 
+   (skills.includes("SQL") || skills.includes("Python"))){
+    companies.push("Capgemini");
+}
+
+if(cgpa >= 6 && backlogs <= 1){
+    companies.push("Wipro");
+}
+
+// Display Companies
+let list = document.getElementById("companies");
+
+if(companies.length === 0){
+    list.innerHTML = "<li>Not Eligible for Top Companies</li>";
+}else{
+    companies.forEach(function(company){
+        let li = document.createElement("li");
+        li.innerText = company;
+        list.appendChild(li);
+    });
+}
+
+// Placement Probability
+let score = (cgpa * 5) + (skills.length * 10) + (communication * 5);
+let probability = Math.min(score,100);
+
+document.getElementById("probability").innerText =
+"Placement Probability: " + probability + "%";
+
+function goBack(){
+    window.location.href = "student_form.html";
+}
+
+</script>
+
+</body>
+</html>
